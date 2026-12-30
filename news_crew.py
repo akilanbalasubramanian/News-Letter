@@ -33,6 +33,8 @@ researcher = Agent(
         "of guessing."
     ),
     tools=[search],
+    allow_delegation=False,
+    verbose=True,
     llm=llm
 )
 
@@ -50,6 +52,10 @@ writer = Agent(
         "rely entirely on the Researcher's notes, without inventing stories "
         "or adding filler."
     ),
+    tools=[],
+    allow_delegation=False,
+    verbose=True,
+    llm =llm,
 )
 
 # Task for finding the News from the google search
@@ -99,6 +105,7 @@ crew = Crew(
     agents=[researcher, writer],
     tasks=[find, write],
     process=Process.sequential,
+    verbose=True,
 )
 
 result = crew.kickoff()
